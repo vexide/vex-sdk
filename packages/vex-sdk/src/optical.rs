@@ -53,7 +53,7 @@ unsafe extern "system" {
     ) -> u32;
     pub fn vexDeviceOpticalGestureEnable(device: V5_DeviceT);
     pub fn vexDeviceOpticalGestureDisable(device: V5_DeviceT);
-    pub fn vexDeviceOpticalProximityThreshold(device: V5_DeviceT, value: i32);
+    pub fn vexDeviceOpticalProximityThreshold(device: V5_DeviceT, value: i32) -> i32;
     pub fn vexDeviceOpticalIntegrationTimeSet(device: V5_DeviceT, timeMs: c_double);
     pub fn vexDeviceOpticalIntegrationTimeGet(device: V5_DeviceT) -> c_double;
 }

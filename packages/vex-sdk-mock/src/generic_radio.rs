@@ -1,6 +1,6 @@
 //! V5 Smart Radio
 
-use core::ffi::{c_char, c_int};
+use core::ffi::c_char;
 
 use vex_sdk::V5_DeviceT;
 
@@ -8,7 +8,7 @@ use vex_sdk::V5_DeviceT;
 pub extern "C" fn vexDeviceGenericRadioConnection(
     device: V5_DeviceT,
     link_id: *mut c_char,
-    r#type: c_int,
+    r#type: bool,
     ov: bool,
 ) {
 }
@@ -20,19 +20,19 @@ pub extern "C" fn vexDeviceGenericRadioWriteFree(device: V5_DeviceT) -> i32 {
 pub extern "C" fn vexDeviceGenericRadioTransmit(
     device: V5_DeviceT,
     data: *const u8,
-    size: u16,
+    size: i32,
 ) -> i32 {
     Default::default()
 }
 #[unsafe(no_mangle)]
-pub extern "C" fn vexDeviceGenericRadioReceiveAvail(device: V5_DeviceT) -> u32 {
+pub extern "C" fn vexDeviceGenericRadioReceiveAvail(device: V5_DeviceT) -> i32 {
     Default::default()
 }
 #[unsafe(no_mangle)]
 pub extern "C" fn vexDeviceGenericRadioReceive(
     device: V5_DeviceT,
     data: *mut u8,
-    size: u16,
+    size: i32,
 ) -> i32 {
     Default::default()
 }

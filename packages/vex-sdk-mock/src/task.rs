@@ -19,7 +19,7 @@ pub extern "C" fn vexTaskGetCallbackAndId(index: u32, callback_id: *mut c_int) -
 pub extern "C" fn vexTaskSleep(time: u32) {}
 
 #[unsafe(no_mangle)]
-pub extern "C" fn vexTaskHardwareConcurrency() -> i32 {
+pub extern "C" fn vexTaskHardwareConcurrency() -> u32 {
     0
 }
 
@@ -27,4 +27,6 @@ pub extern "C" fn vexTaskHardwareConcurrency() -> i32 {
 pub extern "C" fn vexBackgroundProcessing() {}
 
 #[unsafe(no_mangle)]
-pub extern "C" fn vexTasksRun() {}
+pub extern "C" fn vexTasksRun() -> u32 {
+    Default::default()
+}

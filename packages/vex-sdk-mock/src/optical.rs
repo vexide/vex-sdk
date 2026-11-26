@@ -53,7 +53,9 @@ pub extern "C" fn vexDeviceOpticalGestureEnable(device: V5_DeviceT) {}
 #[unsafe(no_mangle)]
 pub extern "C" fn vexDeviceOpticalGestureDisable(device: V5_DeviceT) {}
 #[unsafe(no_mangle)]
-pub extern "C" fn vexDeviceOpticalProximityThreshold(device: V5_DeviceT, value: i32) {}
+pub extern "C" fn vexDeviceOpticalProximityThreshold(device: V5_DeviceT, value: i32) -> i32 {
+    Default::default()
+}
 #[unsafe(no_mangle)]
 pub extern "C" fn vexDeviceOpticalIntegrationTimeSet(device: V5_DeviceT, timeMs: c_double) {}
 #[unsafe(no_mangle)]

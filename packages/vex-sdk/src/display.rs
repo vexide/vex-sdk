@@ -48,7 +48,7 @@ unsafe extern "system" {
     pub fn vexDisplayStringWidthGet(pString: *const c_char) -> i32;
     pub fn vexDisplayStringHeightGet(pString: *const c_char) -> i32;
     pub fn vexDisplayClipRegionSet(x1: i32, y1: i32, x2: i32, y2: i32);
-    pub fn vexDisplayRender(bVsyncWait: bool, bRunScheduler: bool);
+    pub fn vexDisplayRender(bVsyncWait: bool, bRunScheduler: bool) -> bool;
     pub fn vexDisplayDoubleBufferDisable();
     pub fn vexDisplayClipRegionSetWithIndex(index: i32, x1: i32, y1: i32, x2: i32, y2: i32);
     pub fn vexImageBmpRead(ibuf: *const u8, oBuf: *mut v5_image, maxw: u32, maxh: u32) -> u32;
@@ -62,7 +62,7 @@ unsafe extern "system" {
 }
 
 unsafe extern "C" {
-    pub unsafe fn vexDisplayPrintf(xpos: i32, ypos: i32, bOpaque: i32, format: *const c_char, ...);
+    pub unsafe fn vexDisplayPrintf(xpos: i32, ypos: i32, bOpaque: u32, format: *const c_char, ...);
     pub unsafe fn vexDisplayString(nLineNumber: i32, format: *const c_char, ...);
     pub unsafe fn vexDisplayStringAt(xpos: i32, ypos: i32, format: *const c_char, ...);
     pub unsafe fn vexDisplayBigString(nLineNumber: i32, format: *const c_char, ...);

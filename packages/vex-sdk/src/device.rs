@@ -1,7 +1,5 @@
 //! V5 Smart Devices
 
-use core::ffi::c_int;
-
 /// The max number of internal port indicies that could theoretically exist in VEXos.
 ///
 /// This serves as the upper limit for the number of internal ports that will be added
@@ -90,6 +88,9 @@ impl V5_DeviceType {
     /// CTE Workcell Pneumatics
     pub const kDeviceTypePneumaticSensor: Self = Self(30);
 
+    /// V5 Smart Motor (5.5W)
+    pub const kDeviceTypeMC55MotorSensor: Self = Self(31);
+
     // All of these are probably just unreleased or beta hardware...
     pub const kDeviceTypeBumperSensor: Self = Self(0x40);
     pub const kDeviceTypeGyroSensor: Self = Self(0x46);
@@ -109,7 +110,7 @@ unsafe extern "system" {
     pub fn vexDevicesGet() -> V5_DeviceT;
     pub fn vexDeviceGetByIndex(index: u32) -> V5_DeviceT;
     pub fn vexDeviceGetStatus(devices: *mut V5_DeviceType) -> i32;
-    pub fn vexDeviceGetTimestamp(device: V5_DeviceT) -> u32;
+    pub fn vexDeviceGetTimestamp(device: V5_DeviceT) -> i32;
     pub fn vexDeviceGenericValueGet(device: V5_DeviceT) -> i32;
-    pub fn vexDeviceButtonStateGet() -> c_int;
+    pub fn vexDeviceButtonStateGet() -> u32;
 }

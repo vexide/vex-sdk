@@ -14,7 +14,7 @@ pub struct V5_DeviceArmTipPosition {
     pub tip_pitch: i32,
     pub tip_yaw: i32,
     pub pose: i8,
-    pub velocity: i16,
+    pub velocity: u16,
 }
 
 unsafe extern "system" {

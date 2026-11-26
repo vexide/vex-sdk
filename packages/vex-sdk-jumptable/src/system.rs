@@ -11,16 +11,13 @@ pub use vex_sdk::{
 use crate::{map_jump_table, JUMP_TABLE_START};
 
 map_jump_table! {
-    0x01c =>
-        /// special use only ! Talk to James.
-        pub fn vexScratchMemoryPtr(ptr: *mut *mut core::ffi::c_void) -> i32,
     0x998 => pub fn vexScratchMemoryLock() -> bool,
     0x99c => pub fn vexScratchMemoryUnlock(),
     0x118 =>
         /// Returns the time since program start with millisecond precision.
         pub fn vexSystemTimeGet() -> u32,
-    0x11c => pub fn vexGettime() -> time,
-    0x120 => pub fn vexGetdate() -> date,
+    0x11c => pub fn vexGettime(time: *mut time),
+    0x120 => pub fn vexGetdate(date: *mut date),
     0x124 => pub fn vexSystemMemoryDump(),
     0x128 => pub fn vexSystemDigitalIO(pin: u32, value: u32),
     0x12c => pub fn vexSystemStartupOptions() -> u32,
@@ -64,11 +61,7 @@ pub unsafe extern "C" fn vex_printf(format: *const c_char, args: ...) -> i32 {
 }
 
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn vex_sprintf(
-    out: *mut c_char,
-    format: *const c_char,
-    args: ...
-) -> i32 {
+pub unsafe extern "C" fn vex_sprintf(out: *mut c_char, format: *const c_char, args: ...) -> i32 {
     unsafe { vex_vsprintf(out, format, args) }
 }
 
@@ -90,4 +83,22 @@ pub unsafe extern "system" fn vexSystemVersion() -> u32 {
 #[unsafe(no_mangle)]
 pub unsafe extern "system" fn vexStdlibVersion() -> u32 {
     unsafe { core::ptr::read_volatile((JUMP_TABLE_START + 0x1004) as *const u32) }
+}
+
+/// special use only ! Talk to James.
+#[unsafe(no_mangle)]
+pub unsafe extern "system" fn vexScratchMemoryPtr(ptr: *mut *mut c_void) -> i32 {
+    if ptr.is_null() {
+        return 0;
+    }
+
+    unsafe {
+        let size = core::ptr::read_volatile((JUMP_TABLE_START + 0x01c) as *const i32);
+        *ptr = if size > 0 {
+            core::ptr::read_volatile((JUMP_TABLE_START + 0x018) as *const *mut c_void)
+        } else {
+            core::ptr::null_mut()
+        };
+        size
+    }
 }

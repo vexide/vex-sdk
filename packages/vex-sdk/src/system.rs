@@ -80,8 +80,8 @@ unsafe extern "system" {
     pub fn vexScratchMemoryLock() -> bool;
     pub fn vexScratchMemoryUnlock();
     pub fn vexSystemTimeGet() -> u32;
-    pub fn vexGettime() -> time;
-    pub fn vexGetdate() -> date;
+    pub fn vexGettime(time: *mut time);
+    pub fn vexGetdate(date: *mut date);
     pub fn vexSystemMemoryDump();
     pub fn vexSystemDigitalIO(pin: u32, value: u32);
     pub fn vexSystemStartupOptions() -> u32;

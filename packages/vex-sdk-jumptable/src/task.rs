@@ -14,7 +14,7 @@ map_jump_table! {
             interval: c_int,
             label: *const c_char
         ),
-    0x084 =>
+    0xf80 =>
         /// Gets a tasks's callback function and internal ID.
         ///
         /// Derived from <https://github.com/jpearman/V5_CompetitionTest/blob/efb7214b983d30d5583e39b343161c26d7187766/include/comp_debug.h#L41>
@@ -39,5 +39,5 @@ map_jump_table! {
         /// VEXos has several background tasks in its scheduler responsible for handling transactions
         /// between CPU1 and CPU0, including tasks for handling device reads, serial flushing, USB,
         /// and other important operations that must occur in the background alongside user code.
-        pub fn vexTasksRun(),
+        pub fn vexTasksRun() -> u32,
 }

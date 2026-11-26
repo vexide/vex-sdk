@@ -73,7 +73,9 @@ pub extern "C" fn vexDisplayPenSizeGet() -> u32 {
 #[unsafe(no_mangle)]
 pub extern "C" fn vexDisplayClipRegionSet(x1: i32, y1: i32, x2: i32, y2: i32) {}
 #[unsafe(no_mangle)]
-pub extern "C" fn vexDisplayRender(bVsyncWait: bool, bRunScheduler: bool) {}
+pub extern "C" fn vexDisplayRender(bVsyncWait: bool, bRunScheduler: bool) -> bool {
+    Default::default()
+}
 #[unsafe(no_mangle)]
 pub extern "C" fn vexDisplayDoubleBufferDisable() {}
 #[unsafe(no_mangle)]
@@ -102,7 +104,7 @@ pub extern "C" fn vexImagePngRead(
 pub unsafe extern "C" fn vexDisplayVPrintf(
     xpos: i32,
     ypos: i32,
-    bOpaque: i32,
+    bOpaque: u32,
     format: *const c_char,
     mut args: VaList<'_>,
 ) {
@@ -165,7 +167,7 @@ pub unsafe extern "C" fn vexDisplayVBigCenteredString(
 pub unsafe extern "C" fn vexDisplayPrintf(
     xpos: i32,
     ypos: i32,
-    bOpaque: i32,
+    bOpaque: u32,
     format: *const c_char,
     args: ...
 ) {

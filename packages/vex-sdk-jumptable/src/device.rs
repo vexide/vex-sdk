@@ -1,7 +1,5 @@
 //! V5 Smart Devices
 
-use core::ffi::c_int;
-
 pub use vex_sdk::{V5_DeviceT, V5_DeviceType};
 
 use crate::map_jump_table;
@@ -31,7 +29,7 @@ map_jump_table! {
         pub fn vexDeviceGetStatus(devices: *mut V5_DeviceType) -> i32,
     0x1b0 =>
         /// Get the timestamp recorded by a device's internal clock.
-        pub fn vexDeviceGetTimestamp(device: V5_DeviceT) -> u32,
+        pub fn vexDeviceGetTimestamp(device: V5_DeviceT) -> i32,
     0x2a8 =>
         /// Get the reading of a generic sensor.
         ///
@@ -40,5 +38,5 @@ map_jump_table! {
         /// distance sensors are not Generic sensors any more than they are motors, so they will
         /// return zero.
         pub fn vexDeviceGenericValueGet(device: V5_DeviceT) -> i32,
-    0x1b4 => pub fn vexDeviceButtonStateGet() -> c_int,
+    0x1b4 => pub fn vexDeviceButtonStateGet() -> u32,
 }

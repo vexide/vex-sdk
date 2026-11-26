@@ -1,6 +1,6 @@
 //! V5 Smart Devices
 
-use core::ffi::{c_double, c_int};
+use core::ffi::c_double;
 
 pub use vex_sdk::{V5_DeviceT, V5_DeviceType};
 
@@ -29,7 +29,7 @@ pub extern "C" fn vexDeviceGetStatus(devices: *mut V5_DeviceType) -> i32 {
     -1
 }
 #[unsafe(no_mangle)]
-pub extern "C" fn vexDeviceGetTimestamp(device: V5_DeviceT) -> u32 {
+pub extern "C" fn vexDeviceGetTimestamp(device: V5_DeviceT) -> i32 {
     Default::default()
 }
 #[unsafe(no_mangle)]
@@ -41,6 +41,6 @@ pub extern "C" fn vexDeviceTypeGetByIndex(index: u32) -> V5_DeviceType {
     Default::default()
 }
 #[unsafe(no_mangle)]
-pub extern "C" fn vexDeviceButtonStateGet() -> c_int {
+pub extern "C" fn vexDeviceButtonStateGet() -> u32 {
     Default::default()
 }

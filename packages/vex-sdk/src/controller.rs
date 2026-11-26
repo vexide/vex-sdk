@@ -1,5 +1,7 @@
 //! V5 Controller
 
+use core::ffi::c_char;
+
 #[derive(Default, Debug, Copy, Clone, Eq, PartialEq)]
 #[repr(transparent)]
 pub struct V5_ControllerId(pub core::ffi::c_uchar);
@@ -68,5 +70,10 @@ impl V5_ControllerIndex {
 unsafe extern "system" {
     pub fn vexControllerGet(id: V5_ControllerId, index: V5_ControllerIndex) -> i32;
     pub fn vexControllerConnectionStatusGet(id: V5_ControllerId) -> V5_ControllerStatus;
-    pub fn vexControllerTextSet(id: u32, line: u32, col: u32, buf: *const u8) -> u32;
+    pub fn vexControllerTextSet(
+        id: V5_ControllerId,
+        line: u32,
+        col: u32,
+        buf: *const c_char,
+    ) -> bool;
 }

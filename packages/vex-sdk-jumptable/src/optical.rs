@@ -22,7 +22,7 @@ map_jump_table! {
     0x558 => pub fn vexDeviceOpticalGestureGet(device: V5_DeviceT, pData: *mut V5_DeviceOpticalGesture) -> u32,
     0x55c => pub fn vexDeviceOpticalGestureEnable(device: V5_DeviceT),
     0x560 => pub fn vexDeviceOpticalGestureDisable(device: V5_DeviceT),
-    0x564 => pub fn vexDeviceOpticalProximityThreshold(device: V5_DeviceT, value: i32),
+    0x564 => pub fn vexDeviceOpticalProximityThreshold(device: V5_DeviceT, value: i32) -> i32,
     0xb40 => pub fn vexDeviceOpticalIntegrationTimeSet(device: V5_DeviceT, timeMs: c_double),
     0xb44 => pub fn vexDeviceOpticalIntegrationTimeGet(device: V5_DeviceT) -> c_double,
 }

@@ -13,21 +13,28 @@ pub extern "C" fn vexPrivateApiDisable(sig: u32) {}
 #[unsafe(no_mangle)]
 pub extern "C" fn vexStdlibMismatchError(installed_version: u32, required_version: u32) {}
 #[unsafe(no_mangle)]
+pub unsafe extern "C" fn vexScratchMemoryPtr(ptr: *mut *mut c_void) -> i32 {
+    if !ptr.is_null() {
+        unsafe { *ptr = core::ptr::null_mut() };
+    }
+    0
+}
+#[unsafe(no_mangle)]
 pub extern "C" fn vexScratchMemoryLock() -> bool {
     Default::default()
 }
 #[unsafe(no_mangle)]
-pub extern "C" fn vexScratchMemoryUnock() {}
+pub extern "C" fn vexScratchMemoryUnlock() {}
 #[unsafe(no_mangle)]
 pub extern "C" fn vexSystemTimeGet() -> u32 {
     Default::default()
 }
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn vexGettime(pTime: *mut time) {}
+pub unsafe extern "C" fn vexGettime(time: *mut time) {}
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn vexGetdate(pDate: *mut date) {
+pub unsafe extern "C" fn vexGetdate(date: *mut date) {
     unsafe {
-        *pDate = date {
+        *date = vex_sdk::date {
             da_year: 2016,
             da_day: 16,
             da_mon: 11,
@@ -90,6 +97,8 @@ pub extern "C" fn vexSystemWatchdogGet() -> u32 {
     Default::default()
 }
 
+#[unsafe(no_mangle)]
+pub extern "C" fn vexSystemBoot() {}
 #[unsafe(no_mangle)]
 pub extern "C" fn vexSystemUndefinedException() {
     loop {}

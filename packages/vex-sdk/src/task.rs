@@ -11,5 +11,5 @@ unsafe extern "system" {
     pub fn vexTaskGetCallbackAndId(index: u32, callback_id: *mut c_int) -> *mut c_void;
     pub fn vexTaskSleep(time: u32);
     pub fn vexBackgroundProcessing();
-    pub fn vexTasksRun();
+    pub fn vexTasksRun() -> u32;
 }

@@ -33,7 +33,8 @@ pub extern "C" fn vexDeviceAdiAddrLedSet(
     nOffset: u32,
     nLength: u32,
     options: u32,
-) {
+) -> i32 {
+    Default::default()
 }
 #[unsafe(no_mangle)]
 pub extern "C" fn vexDeviceBumperGet(device: V5_DeviceT) -> V5_DeviceBumperState {

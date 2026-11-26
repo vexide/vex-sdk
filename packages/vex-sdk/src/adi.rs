@@ -54,7 +54,7 @@ unsafe extern "system" {
         nOffset: u32,
         nLength: u32,
         options: u32,
-    );
+    ) -> i32;
     pub fn vexDeviceBumperGet(device: V5_DeviceT) -> V5_DeviceBumperState;
     pub fn vexDeviceGyroReset(device: V5_DeviceT);
     pub fn vexDeviceGyroHeadingGet(device: V5_DeviceT) -> c_double;

@@ -58,7 +58,7 @@ map_jump_table! {
         ///
         /// - `bVsyncWait`: Sleep the current task until the screen is ready to refresh.
         /// - `bRunScheduler`: Call [`vexTasksRun`](crate::task::vexTasksRun) while waiting for a refresh.
-        pub fn vexDisplayRender(bVsyncWait: bool, bRunScheduler: bool),
+        pub fn vexDisplayRender(bVsyncWait: bool, bRunScheduler: bool) -> bool,
     0x7a4 =>
         /// Disables double-buffered mode, switching back to immediate mode rendering.
         pub fn vexDisplayDoubleBufferDisable(),
@@ -333,13 +333,13 @@ pub unsafe extern "system" fn vexDisplayClipRegionSetWithIndex(
 pub unsafe extern "system" fn vexDisplayVPrintf(
     xpos: i32,
     ypos: i32,
-    bOpaque: i32,
+    bOpaque: u32,
     format: *const c_char,
     args: VaList,
 ) {
     unsafe {
         (*((crate::JUMP_TABLE_START + 0x680)
-            as *const extern "system" fn(i32, i32, i32, *const c_char, VaList)))(
+            as *const extern "system" fn(i32, i32, u32, *const c_char, VaList)))(
             xpos,
             ypos + (HEADER_HEIGHT as i32),
             bOpaque,
@@ -407,7 +407,7 @@ pub unsafe extern "system" fn vexDisplayVSmallStringAt(
 pub unsafe extern "C" fn vexDisplayPrintf(
     xpos: i32,
     ypos: i32,
-    bOpaque: i32,
+    bOpaque: u32,
     format: *const c_char,
     args: ...
 ) {
