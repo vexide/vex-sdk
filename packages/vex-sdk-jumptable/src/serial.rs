@@ -42,8 +42,7 @@ map_jump_table! {
         /// The next byte in the input buffer, or -1 if no character is available to be read.
         pub fn vexSerialReadChar(channel: u32) -> i32,
     0x8a4 =>
-        /// Returns the next available byte to be read in the input buffer without removing
-        /// it from the buffer.
+        /// Returns the number of bytes currently available to read from the input buffer.
         ///
         /// # Arguments
         ///
@@ -51,7 +50,7 @@ map_jump_table! {
         ///
         /// # Return
         ///
-        /// The next byte in the input buffer, or -1 if no character is available to be read.
+        /// The number of bytes currently available to read.
         pub fn vexSerialPeekChar(channel: u32) -> i32,
     0x8ac =>
         /// Returns the number of free bytes (out of `2048`) remaining in the serial output
